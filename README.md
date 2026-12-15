@@ -10,6 +10,9 @@ Die Bewertung entspricht dem Raster der WSJF-App (CDRO/WSJF-App), ohne Jira-Anbi
 Gebaut für Rechner mit stark eingeschränkten Rechten: Es wird kein Dienst gestartet, kein Port geöffnet, kein Programm
 installiert. PowerShell ist optional und auch im Constrained Language Mode kein Hindernis, weil sie nur den Browser öffnet.
 
+**Online ausprobieren:** <https://cdro.github.io/SAFe-WSJF/> (Stand von `main`). Auch dort bleibt alles im Browser:
+CSV und Datenbank werden lokal gelesen und geschrieben, nichts geht an einen Server.
+
 ## Voraussetzungen
 
 - Windows 10/11 (oder ein anderes System) mit einem Chromium-Browser, z. B. **Microsoft Edge**. Firefox funktioniert
@@ -279,6 +282,9 @@ wenn
 Ein Lauf auf `main` hat Vorrang: Er bricht laufende und wartende Läufe auf anderen Zweigen ab, und ein Lauf auf einem
 anderen Zweig bricht sich selbst ab, solange auf `main` einer läuft. Ein neuer Push auf einen Zweig ersetzt dessen
 älteren Lauf.
+
+Ein Lauf auf `main` veröffentlicht das Gebaute zusätzlich auf GitHub Pages (<https://cdro.github.io/SAFe-WSJF/>,
+Job `pages`). Dafür muss unter *Settings → Pages → Build and deployment* als Quelle **GitHub Actions** gewählt sein.
 
 Gibt es das Release zu dieser Version schon, baut er nur das Artefakt (`v<Version>-dev.<Commit>`). Für ein neues Release
 also die Version in `package.json` erhöhen. Liegt `docs/releases/v<Version>.md` vor, wird sie zum Text des Releases.

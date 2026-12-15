@@ -130,6 +130,13 @@ jobs:
           name: SAFe-WSJF-${{ steps.version.outputs.version }}
           path: dist/SAFe-WSJF-${{ steps.version.outputs.version }}.zip
 
+      # GitHub Pages: der Stand von main wird unter https://cdro.github.io/SAFe-WSJF/ veröffentlicht (Job «pages»).
+      - name: Pages-Artefakt hochladen
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/SAFe-WSJF
+
       - name: Release-Notizen
         if: steps.version.outputs.release == 'true'
         env:
@@ -152,3 +159,19 @@ jobs:
           else
             gh release upload "${VERSION}" "dist/SAFe-WSJF-${VERSION}.zip" --clobber
           fi
+
+  pages:
+    name: GitHub Pages
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Veröffentlichen
+        id: deploy
+        uses: actions/deploy-pages@v4
