@@ -24,7 +24,7 @@ concurrency:
 jobs:
   build:
     name: Test und ZIP
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # Playwright 1.56 kennt ubuntu-latest (26.04) nicht
     steps:
       # main hat Vorrang: Ein Lauf auf main bricht alle laufenden und wartenden Läufe dieses Workflows auf anderen Zweigen
       # ab. Ein Lauf auf einem anderen Zweig bricht sich selbst ab, wenn auf main gerade einer läuft.
@@ -164,7 +164,7 @@ jobs:
     name: GitHub Pages
     needs: build
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # Playwright 1.56 kennt ubuntu-latest (26.04) nicht
     permissions:
       pages: write
       id-token: write
